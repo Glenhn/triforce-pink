@@ -1,10 +1,10 @@
-// Each sheet contains three pairs. Keep the two positions and their cues together.
+// Each row is a start/end pair. Keep the two positions and their cues together.
 const movements={
  sled:[10,0,'Hold på begge stolper. Læn dig frem med stabil ryg og den ene fod foran den anden.','Pres gulvet bagud med korte skridt. Hold skuldre og hofter stabile, mens slæden flytter sig.'],
  carry:[10,1,'Løft begge kettlebells med benene og ret dig op med lige skuldre.','Gå med korte, hurtige skridt. Hold armene lange og vægtene tæt ved siden.'],
  carryDB:[12,1,'Stå rank med en håndvægt i hver hånd. Hold skuldrene i samme højde.','Gå roligt med vægtene langs siden. Vend med små skridt.'],
  a2:[12,0,'Hold håndvægten tæt foran brystet. Fordel vægten på hele foden.','Sæt dig ned mellem knæene. Lad knæene følge tæerne, og pres op igen.'],
- a3:[1,1,'Stå med stangen tæt ved lårene og et lille knæk i knæene.','Skub hoften bagud. Lad stangen følge benene, og vend før ryggen runder.'],
+ a3:[1,0,'Stå med stangen tæt ved lårene og et lille knæk i knæene.','Skub hoften bagud. Lad stangen følge benene, og vend før ryggen runder.'],
  a4:[13,0,'Lig på siden, hvil hovedet på armen og hold hofterne lige over hinanden.','Løft det øverste ben med tæerne fremad. Hold bækkenet i ro, og sænk langsomt.'],
  a1:[2,0,'Tag fat lidt bredere end skuldrene med håndfladerne væk fra dig. Stræk albuerne. Brug den hjælp, dit niveau kræver.','Træk albuerne ned, til hagen er over stangen. Sænk dig roligt uden at svinge.'],
  a6:[2,1,'Sæt lårene under puden. Tag overhåndsgreb, og stræk armene op mod stangen.','Før albuerne ned langs kroppen, til stangen er ved øverste del af brystet.'],
@@ -13,7 +13,7 @@ const movements={
  rotate:[3,1,'Lig på siden med en let vægt i øverste hånd. Hold albuen ind til siden.','Drej underarmen opad, mens albuen bliver ved kroppen. Undgå at rulle bagud.'],
  b3:[3,2,'Indstil rebet i ansigtshøjde. Hold armene strakt frem og kroppen i ro.','Træk rebets ender ud mod tindingerne med albuerne ud til siden.'],
  split:[11,1,'Stå i skridtstilling med bageste hæl løftet. Hold håndvægtene langs siden, når du bruger vægt.','Sænk dig lodret. Pres op gennem forreste fod uden at flytte fødderne.'],
- b6:[4,2,'Tag én vægt i den ene hånd. Ret dig op med skuldrene i samme højde.','Gå uden at læne dig mod vægten. Skift hånd efter hver tur.'],
+ b6:[1,1,'Tag én vægt i den ene hånd. Ret dig op med skuldrene i samme højde.','Gå uden at læne dig mod vægten. Skift hånd efter hver tur.'],
  a10:[5,0,'Lig på ryggen med hænderne over skuldrene. Bøj hofter og knæ 90 grader.','Pust ud, og stræk modsatte arm og ben. Stop før lænden løfter sig, og skift side.'],
  hip:[5,1,'Støt øverste del af ryggen på en fast bænk. Hold fødderne i gulvet.','Pres hoften op, til knæ, hofter og skuldre er på linje. Hold et sekund.'],
  bridge:[5,2,'Lig på ryggen med bøjede knæ og fødderne i gulvet. Hold håndvægten stabilt over hoften.','Løft hoften, til kroppen er lige fra skuldre til knæ. Undgå at svaje.'],
@@ -26,29 +26,27 @@ const movements={
  b7:[8,2,'Stå på ét ben med let bøjet knæ. Brug den ene hånd som støtte.','Skub hoften bagud, mens det frie ben føres bagud. Hold hofterne i samme højde.'],
  b8:[9,0,'Hold vægtene langs siden med håndfladerne ind mod lårene.','Bøj albuerne med tommelfingrene opad. Hold overarmene i ro.'],
  b9:[13,1,'Læg armene langs kroppen. Start med knæene over hofterne og underbenene vandrette.','Pust ud, og rul halebenet lidt op fra gulvet. Sænk roligt, og undgå at svinge med benene.'],
- b5:[9,2,'Stå oprejst med fødderne i hoftebredde. Tag et skridt bagud med én fod.','Sænk bageste knæ. Pres op gennem forreste fod, og træd frem til udgangspunktet.']
+ b5:[9,1,'Stå oprejst med fødderne i hoftebredde. Tag et skridt bagud med én fod.','Sænk bageste knæ. Pres op gennem forreste fod, og træd frem til udgangspunktet.']
 };
 
-// The row boundaries are measured on the 1024 × 1536 sheets.
-// Keep the original proportions, including for the wider floor exercises.
+// Coordinates normalized to a width of 1024. Rows contain [top, bottom, optional split].
+const squarePairs=[[0,512],[512,1024]];
 const frames={
- 13:[[136,418],[575,930]],
- 10:[[0,512],[512,1024]],11:[[0,512],[512,1024]],12:[[0,512],[512,1024]],
- 1:[[0,512],[512,1024],[1024,1536]],
- 2:[[0,507],[510,1050],[1070,1536]],
- 3:[[0,590],[659,1000],[1000,1536]],
- 4:[[0,500],[500,1009],[1009,1536]],
- 5:[[70,459,484],[590,982],[1140,1460]],
- 6:[[60,486],[510,1012],[1012,1536]],
+ 1:squarePairs,
+ 2:[[0,510],[510,1050],[1070,1536]],
+ 3:[[0,600],[676,990],[1000,1536]],
+ 5:[[70,459,481],[590,982,497],[1140,1460,497]],
  7:[[0,515],[515,980],[1006,1536,470]],
  8:[[0,529],[529,1012],[1012,1536,500]],
- 9:[[0,526],[573,975],[1012,1536]]
+ 9:squarePairs,10:squarePairs,11:squarePairs,12:squarePairs,
+ 13:[[136,418],[575,930]],
 };
 const localMovement={a1:'one',a6:'one',a7:'pullover',a8:'rotate',carry:'carryDB',b3:'fly',step:'split',hip:'bridge'};
 function movementFrame(key,phase){
  const [id,row]=movements[key], [y,end,split=512]=frames[id][row],h=end-y;
  const width=phase?1024-split:split;
- const style='aspect-ratio:'+width+'/'+h+';background-size:'+(102400/width)+'% auto;background-position:'+phase*100+'% '+(100*y/((id>=10?1024:1536)-h))+'%';
+ const sheetHeight=frames[id].length*512;
+ const style='aspect-ratio:'+width+'/'+h+';background-size:'+(102400/width)+'% auto;background-position:'+phase*100+'% '+(100*y/(sheetHeight-h))+'%';
  return '<span class="pose plate'+id+'" style="'+style+'" aria-hidden="true"></span>';
 }
 // Shared with the close-up view. Use the actual movement key after home substitutions.

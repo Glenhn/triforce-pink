@@ -1,7 +1,7 @@
-const VERSION='pink-2027-v3';
+const VERSION='pink-2027-v4';
 const saved = ['./','index.html','manifest.webmanifest','style.css','app.js','exercises.js','plan.js','poses.js',
   'assets/icon-192.png','assets/icon-512.png','assets/training.jpg','assets/tri.jpg','assets/BarlowCondensed-Bold.ttf','assets/OFL.txt',
-  ...Array.from({length:13},(_,i)=>'assets/pose-'+(i+1)+'.jpg')];
+  ...[1,2,3,5,7,8,9,10,11,12,13].map(id=>'assets/pose-'+id+'.jpg')];
 const namePrefix='triforce@'+self.registration.scope+'#';
 const cacheName=namePrefix+VERSION;
 let saving;
