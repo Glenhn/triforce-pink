@@ -1,4 +1,4 @@
-const VERSION='pink-2027-v2';
+const VERSION='pink-2027-v3';
 const saved = ['./','index.html','manifest.webmanifest','style.css','app.js','exercises.js','plan.js','poses.js',
   'assets/icon-192.png','assets/icon-512.png','assets/training.jpg','assets/tri.jpg','assets/BarlowCondensed-Bold.ttf','assets/OFL.txt',
   ...Array.from({length:13},(_,i)=>'assets/pose-'+(i+1)+'.jpg')];

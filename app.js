@@ -24,7 +24,7 @@ let sessionLock=null,keepOn=false;
 const secondDay=()=>S.second??(+dateAt(S.w,3)===displayedDay?3:2);
 const days={a:'Mandag',get b(){return secondDay()===3?'Torsdag':'Onsdag'}};
 const dayPicker=()=>'<div class="dayChoice"><span class="eyebrow">Andet pas</span>'+tabs([[2,'Onsdag'],[3,'Torsdag']],secondDay(),'second')+'</div>';
-const title=d=>d==='a'?'Lår, baller & mave':S.w>=14?'Triatlon & styrke':'HYROX & greb';
+const title=d=>d==='a'?'Styrke & stabilitet':S.w>=14?'Triatlon & styrke':'HYROX & greb';
 const weekButton=()=>action('weeks',ico('calendar')+'Uge '+calendarWeek(S.w)+ico('down'),'weekButton','aria-haspopup="dialog"');
 const quick=()=>'<div class="quick">'+tabs([[0,ico('gym')+'Center'],[1,ico('home')+'Kælder']],+S.home,'venue','place')+tabs([30,45,60].map(n=>[n,n+'<span class="sr"> minutter</span>']),S.min,'duration','minutes')+'</div>';
 const note=t=>'<div class="notice">'+t+'</div>';
