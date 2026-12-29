@@ -31,13 +31,13 @@ const pad = n=>String(n).padStart(2,'0');
 
 const carryPlan=['3 × 20 m','4 × 20 m','3 × 30 m','2 × 20 m','3 × 40 m','3 × 50 m','2 × 80 m','2 × 40 m','3 × 60 m','2 × 100 m','1 × 200 m','2 × 30 m'];
 const purpose={
- a2:'Cykling og løb · Benstyrke',a3:'Cykling og løb · Baglår og baller',
- a4:'Svømning · Presstyrke',a5:'Løb · Lægstyrke med bøjet knæ',a6:'Svømning · Trækstyrke',
+ a2:'Cykling og løb · Forlår og baller',a3:'Cykling og løb · Baglår og baller',
+ a4:'Løb · Ydersiden af ballerne og stabilitet i hoften',a5:'Løb · Lægstyrke med bøjet knæ',a6:'Svømning · Trækstyrke',
  a7:'Svømning · Ryg og skulderblade',a8:'Svømning · Skulderkontrol',a9:'Cykling · Hofte og ryg',
- a10:'Triatlon · Stabilitet i kropsstammen',b3:'Svømning · Øvre ryg og skuldre',
+ a10:'Triatlon · Mave og stabilitet',b3:'Svømning · Øvre ryg og skuldre',
  b5:'Løb · Styrke på ét ben',b6:'Triatlon · Stabilitet og greb',b7:'Løb · Balance og hoftekontrol',
- b8:'Svømning · Armstyrke',b9:'Svømning · Presstyrke',b10:'Triatlon · Stabilitet i kropsstammen',
- step:'Løb og cykling · Benstyrke',hip:'Løb og cykling · Hoftestræk',carry:'HYROX · Greb og stabilitet'
+ b8:'Svømning · Armstyrke',b9:'Triatlon · Mave og kontrol af bækkenet',b10:'Triatlon · Mave og stabilitet',
+ step:'Løb og cykling · Forlår og baller',hip:'Løb og cykling · Baller og hoftestræk',carry:'HYROX · Greb og stabilitet'
 };
 function guidance(w){
  if(w===13)return 'HYROX fredag 26. marts. Kun let aktivering mandag. Hold fri fra styrke resten af ugen.';
@@ -53,16 +53,16 @@ function presets({w,d,min}){
  if(w===26)return [];
  if(w===14)return d==='a'?[]:[3,10];
  if(w===13||w===25)return d==='a'?[2,6,10]:[];
- if(min===30)return d==='a'?[2,3,6,10]:w<=12?[1,4,2,10]:[1,2,6,10];
- const base=d==='a'?[2,3,4,6,7,10]:w<=12?[1,4,2,3,6,10]:[1,2,3,6,9,10];
+ if(min===30)return d==='a'?[2,3,6,4,10]:w<=12?[1,6,4,2,9]:[1,6,2,9,10];
+ const base=d==='a'?[2,3,4,6,7,10]:w<=12?[1,4,2,3,6,9]:[1,2,3,6,9,10];
  if(light(w)||w>=23)return base;
- return base.concat(d==='a'?(min===45?[5]:[5,8]):min===45?(w<=12?[9]:[7]):(w<=12?[7,9]:[7,4]));
+ return base.concat(d==='a'?(min===45?[5]:[5,8]):min===45?(w<=12?[10]:[7]):(w<=12?[7,10]:[7,4]));
 }
 const pairs=(w,d)=>d==='a'?[[3,9]]:[[1,5]];
 const other = (s,n)=>pairs(s.w,s.d).find(p=>p.includes(n))?.find(k=>k!==n);
 const routes={
- a:[['Stang eller håndvægte',2,3],['Håndvægte · gangareal',1],['Bænk og håndvægte',4,5],['Kabelstation',6,7,8],['Lændebænk',9],['Gulv',10]],
- ah:[['Rack og OL-stang',2,3],['Lændebænk',9],['Håndvægte · gangareal',1],['Bænk og håndvægte',6,4,5,7],['Gulv',8,10]],
+ a:[['Stang eller håndvægte',2,3],['Håndvægte · gangareal',1],['Bænk og håndvægte',5],['Kabelstation',6,7,8],['Lændebænk',9],['Gulv',4,10]],
+ ah:[['Rack og OL-stang',2,3],['Lændebænk',9],['Håndvægte · gangareal',1],['Bænk og håndvægte',6,5,7],['Gulv',8,4,10]],
  b:[['Kasse og bænk',1,6],['Kettlebells · gangareal',4],['Kabelstation',2,3],['Håndvægte',5,7,8],['Gulv',9,10]],
  bh:[['Håndvægte · gangareal',1,5,4],['Bænk og håndvægt',2],['Håndvægte · stående',7,3,8],['Gulv',6,9,10]],
  bs:[['Kasse og bænk',1,6],['Kabelstation',2,3],['Håndvægte',4,5,7,8],['Gulv',9,10]]
@@ -95,6 +95,8 @@ function doseFor(s,n){
   note=w<=12?'Træner benenes afsæt til slædeskub. Start uden vægt. Pres op med forreste ben, og sænk dig roligt. Se slædeteknik under Stævner.':'Hold bækkenet stabilt og sænk dig roligt. Brug kun vægt, hvis balancen er god.';
  }
  if(k==='a2'&&w<=12)note='Pres med hele foden som forberedelse til slædeskub. Begynd uden ekstra vægt.';
+ if(k==='a4')note='Begynd med 8 på hver side. Når hoften bliver liggende stabilt, kan du gradvist øge til 12.';
+ if(k==='b9')note='Start med 6 rolige gentagelser. Øg op til 10, når du kan sænke bækkenet uden at bruge fart.';
  if(light(w)||w>=23||isSpecial(w)){
   qty=qty.replace(/^[23] ×/,'1 ×');rest='Ét sæt';
  }

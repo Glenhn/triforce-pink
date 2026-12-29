@@ -5,7 +5,7 @@ const movements={
  carryDB:[12,1,'Stå rank med en håndvægt i hver hånd. Hold skuldrene i samme højde.','Gå roligt med vægtene langs siden. Vend med små skridt.'],
  a2:[12,0,'Hold håndvægten tæt foran brystet. Fordel vægten på hele foden.','Sæt dig ned mellem knæene. Lad knæene følge tæerne, og pres op igen.'],
  a3:[1,1,'Stå med stangen tæt ved lårene og et lille knæk i knæene.','Skub hoften bagud. Lad stangen følge benene, og vend før ryggen runder.'],
- a4:[1,2,'Plant begge fødder. Hold vægtene ud for brystet med underarmene lodrette.','Pres vægtene op over brystet. Hold skulderbladene stabile mod bænken.'],
+ a4:[13,0,'Lig på siden, hvil hovedet på armen og hold hofterne lige over hinanden.','Løft det øverste ben med tæerne fremad. Hold bækkenet i ro, og sænk langsomt.'],
  a1:[2,0,'Tag fat lidt bredere end skuldrene med håndfladerne væk fra dig. Stræk albuerne. Brug den hjælp, dit niveau kræver.','Træk albuerne ned, til hagen er over stangen. Sænk dig roligt uden at svinge.'],
  a6:[2,1,'Sæt lårene under puden. Tag overhåndsgreb, og stræk armene op mod stangen.','Før albuerne ned langs kroppen, til stangen er ved øverste del af brystet.'],
  a7:[2,2,'Sid med let bøjede knæ. Ræk armene frem, og hold overkroppen oprejst.','Træk grebet mod de nederste ribben. Før albuerne bagud uden at læne dig tilbage.'],
@@ -25,13 +25,14 @@ const movements={
  a9:[8,1,'Placér puden lige under hoftefolden. Bøj frem i hoften med rolig ryg.','Stræk hoften, til kroppen er på linje med benene. Stop her uden at svaje bagud.'],
  b7:[8,2,'Stå på ét ben med let bøjet knæ. Brug den ene hånd som støtte.','Skub hoften bagud, mens det frie ben føres bagud. Hold hofterne i samme højde.'],
  b8:[9,0,'Hold vægtene langs siden med håndfladerne ind mod lårene.','Bøj albuerne med tommelfingrene opad. Hold overarmene i ro.'],
- b9:[9,1,'Lig med bøjede knæ. Lad overarmene røre gulvet let med underarmene lodrette.','Pres vægtene lige op over brystet, og sænk dem roligt igen.'],
+ b9:[13,1,'Læg armene langs kroppen. Start med knæene over hofterne og underbenene vandrette.','Pust ud, og rul halebenet lidt op fra gulvet. Sænk roligt, og undgå at svinge med benene.'],
  b5:[9,2,'Stå oprejst med fødderne i hoftebredde. Tag et skridt bagud med én fod.','Sænk bageste knæ. Pres op gennem forreste fod, og træd frem til udgangspunktet.']
 };
 
 // The row boundaries are measured on the 1024 × 1536 sheets.
 // Keep the original proportions, including for the wider floor exercises.
 const frames={
+ 13:[[136,418],[575,930]],
  10:[[0,512],[512,1024]],11:[[0,512],[512,1024]],12:[[0,512],[512,1024]],
  1:[[0,512],[512,1024],[1024,1536]],
  2:[[0,507],[510,1050],[1070,1536]],
@@ -59,7 +60,7 @@ const techniqueVideos={
  a1:[['B_VkNQS5YLs','NASM','Med elastik'],['HRV5YKKaeVw','CrossFit','Uden hjælp']],
  a2:[['CkFzgR55gho','Physique Development']],
  a3:[['sNOfE5t66PI','Maxer','Vægtstang'],['aa57T45iFSE','NASM','Håndvægte']],
- a4:[['fws39Shnst8','Maxer']],
+ a4:[['9dJVwNzbH7s','Elite Performance Institute']],
  a5:[['FjVKNpemnEg','TruestarHealth']],
  a6:[['7JnP8dFbS14','PureGym']],
  a7:[['9YKOeV6bL4Y','Maxer']],
@@ -71,7 +72,7 @@ const techniqueVideos={
  b6:[['TRfKUA6JCmo','Bulletproof Mindset']],
  b7:[['Iok3nSFXLUU','The Barbell Physio']],
  b8:[['B4RznoFvTl4','PureGym']],
- b9:[['T0Y3OBF1bNI','PureGym']],
+ b9:[['TJO19eOmax0','PrayFit']],
  step:[['3M44CS_O00U','Live Lean TV']],
  hip:[['7XuNzi5rcj4','PureGym']],
  one:[['CG5mo-UAz8Q','Prehabtrening']],

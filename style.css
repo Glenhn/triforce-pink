@@ -113,6 +113,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--ink) 80%,transparent)}.toast
 .plate10{background-image:url(assets/pose-10.jpg)}
 .plate11{background-image:url(assets/pose-11.jpg)}
 .plate12{background-image:url(assets/pose-12.jpg)}
+.plate13{background-image:url(assets/pose-13.jpg)}
 .brand em{color:var(--hot);font-size:.77em;margin-left:-3px}
 .phase .tracks .lit,.steps .lit{background:linear-gradient(90deg,var(--hot),var(--pink))}
 .primary,.go{background:linear-gradient(112deg,var(--hot),#ff80c3);font-weight:700}

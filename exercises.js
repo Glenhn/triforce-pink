@@ -32,13 +32,13 @@ const exercises = {
     "home": "Brug OL-stangen eller to håndvægte. Hold samme bevægebane."
   },
   "a4": {
-    "name": "Bænkpres",
-    "en": "Dumbbell bench press",
+    "name": "Sideliggende benløft",
+    "en": "Side-lying hip abduction",
     "time": "3–4 min.",
-    "dose": "2 × 8–10 · 75 sek.",
-    "cue": "Plant fødderne og hold skulderbladene stabile. Sænk vægtene kontrolleret med albuerne skråt ud fra kroppen.",
-    "alt": "Brug gulvpres eller 2 × 6–12 armbøjninger med 75 sek. pause.",
-    "home": "Samme øvelse på bænk, eller pres fra gulvet med håndvægte."
+    "dose": "2 × 8–12 pr. side · 45 sek.",
+    "cue": "Lig på siden med hofterne lige over hinanden. Løft det øverste ben med strakt knæ og tæerne fremad. Stop før bækkenet ruller bagud. Sænk roligt, og skift side efter hvert sæt.",
+    "alt": "Brug et håndklæde på et frit stykke gulv. Bøj det nederste ben, hvis du har brug for mere støtte.",
+    "home": "Lig på siden på gulvet med hofterne over hinanden. Løft det øverste ben uden at dreje tæerne op. Sænk langsomt, og gentag på den anden side."
   },
   "a5": {
     "name": "Siddende hælløft",
@@ -158,13 +158,13 @@ const exercises = {
     "home": "Brug to håndvægte, eller træn én arm ad gangen, hvis du kun har én ledig."
   },
   "b9": {
-    "name": "Gulvpres",
-    "en": "Dumbbell floor press",
+    "name": "Omvendt mavebøjning",
+    "en": "Reverse crunch",
     "time": "3–4 min.",
-    "dose": "2 × 8–10 · 60 sek.",
-    "cue": "Lig på ryggen med bøjede knæ. Sænk vægtene, til overarmene rører gulvet let, og pres op over brystet.",
-    "alt": "Lav 2 × 6–12 armbøjninger med 60 sek. pause.",
-    "home": "Samme øvelse med dine justerbare håndvægte."
+    "dose": "2 × 6–10 · 45 sek.",
+    "cue": "Lig på ryggen med knæene over hofterne og underbenene vandrette. Pust ud, og rul bækkenet, så halebenet løfter sig lidt. Hold hoved og skuldre i gulvet. Sænk langsomt uden at svinge med benene.",
+    "alt": "Brug et håndklæde på gulvet. Gør bevægelsen mindre, hvis du har svært ved at holde benene i ro.",
+    "home": "Lig på ryggen med hofter og knæ bøjet 90 grader. Pust ud, og rul halebenet lidt fri af gulvet uden at tage tilløb med benene. Sænk langsomt."
   },
   "b10": {
     "name": "Dead bug",

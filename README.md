@@ -4,6 +4,8 @@
 
 To ugentlige styrkepas til HYROX Mixed Relay i København og IRONMAN 70.3 i Helsingør. Programmet følger telefonens kalender fra 28. december 2026 til 27. juni 2027.
 
+Mandag er der fokus på lår, baller og mave med squat, rumænsk dødløft, sideliggende benløft og dead bug. Onsdag eller torsdag arbejder du videre med opstigning eller split squat, hofteløft og omvendte mavebøjninger. Alle tre varigheder omfatter også trækøvelser til svømning i de almindelige træningsuger.
+
 <p align="center">
   <img src="docs/home.png" width="43%" alt="Ugeplan i TRIFORCE Pink med valg af træningssted, varighed og træningsdag">
   <img src="docs/carry.png" width="43%" alt="Farmers carry med teknik, distance og pause">
